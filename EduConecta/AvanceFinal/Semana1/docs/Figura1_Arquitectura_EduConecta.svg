@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" font-family="DejaVu Sans, Arial" font-size="17">
+<defs><marker id="a" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="1800" height="1180" fill="#fff"/>
+<text x="900" y="36" font-size="26" font-weight="bold" text-anchor="middle">Figura 1. Arquitectura híbrida de EduConecta (Avance Final): fuentes locales, flujo de datos y destino en AWS</text>
+<rect x="15" y="60" width="1770" height="300" fill="none" stroke="#000" stroke-width="2"/>
+<text x="35" y="90" font-weight="bold" font-size="19">EQUIPO DEL ESTUDIANTE (local) — Avances 1 a 3</text>
+<g fill="none" stroke="#000" stroke-width="2">
+<rect x="35" y="105" width="560" height="235" rx="8"/><rect x="620" y="105" width="560" height="235" rx="8"/><rect x="1205" y="105" width="560" height="235" rx="8" stroke-dasharray="8,5"/></g>
+<g text-anchor="middle"><text x="315" y="133" font-weight="bold">Oracle · Avances 1 y 2 (esquema EDUCONECTA)</text>
+<text x="900" y="133" font-weight="bold">MongoDB · Avance 3 (exportación JSON)</text>
+<text x="1485" y="133" font-weight="bold">Tiempo real · Avance 3 (opcional)</text></g>
+<g font-size="15">
+<text x="50" y="165">TABLA_MATRICULAS (49) · INCREMENTAL · marca: fecha_matricula · diaria</text>
+<text x="50" y="192">TABLA_ESTUDIANTES / TIPO_ESTUDIANTE (15) · FULL · semanal</text>
+<text x="50" y="219">TABLA_CURSOS + módulos (8) · FULL · semanal</text>
+<text x="50" y="246">TABLA_DOCENTES (5) · TABLA_ASIGNACION_DOCENTE (31) · FULL</text>
+<text x="50" y="273">PKG_GESTION_MATRICULAS · TRG_VALIDA_CUPO_CURSO</text>
+<text x="50" y="305" font-style="italic">Exporta: SQL Developer → CSV (02_exportar_fuentes.sql)</text>
+<text x="635" y="165">contenido_cursos (3) · FULL · semanal</text>
+<text x="635" y="192">foros_discusion (5) · INCREMENTAL · marca: _id (RES-nnnn) · diaria</text>
+<text x="635" y="219">subdocumento especificaciones → columnas</text>
+<text x="635" y="305" font-style="italic">Exporta: JSON → CSV plano (mongo/json_a_csv.py)</text>
+<text x="1220" y="165">progreso_en_vivo:CNT-001 (Redis Streams)</text>
+<text x="1220" y="192">No se ingiere en la Semana 1: la pregunta de</text>
+<text x="1220" y="219">negocio usa la nota final y el avance registrado</text>
+<text x="1220" y="246">en Oracle, no el avance minuto a minuto.</text></g>
+<rect x="15" y="400" width="1770" height="250" fill="none" stroke="#000" stroke-width="2"/>
+<text x="1765" y="430" text-anchor="end" font-weight="bold" font-size="19">FLUJO DE DATOS (scripts SQL en DBeaver y Python del equipo) — archivos CSV + zona de aterrizaje</text>
+<g fill="none" stroke="#000" stroke-width="2"><rect x="35" y="450" width="400" height="180" rx="8"/><rect x="480" y="450" width="400" height="180" rx="8"/><rect x="925" y="450" width="400" height="180" rx="8"/><rect x="1370" y="450" width="395" height="180" rx="8"/></g>
+<g text-anchor="middle" font-size="15"><text x="235" y="480" font-weight="bold" font-size="18">1. Ingesta</text>
+<text x="235" y="507">CSV → 7 tablas *_aterrizaje (texto)</text><text x="235" y="532">upsert → 7 tablas *_ingesta (con clave)</text><text x="235" y="557">control_ingesta: marca de agua</text><text x="235" y="582">01, 02, 03, 04 (nube/)</text><text x="235" y="607">repetir sin cambios: 0 nuevas</text>
+<text x="680" y="480" font-weight="bold" font-size="18">2. Limpieza</text>
+<text x="680" y="507">perfilado (05) y reglas R01–R11 (06)</text><text x="680" y="532">corrige: espacios, mayúsculas, tipos</text><text x="680" y="557">matriculas_limpias (29)</text><text x="680" y="582">matriculas_rechazadas (20, 1 motivo)</text><text x="680" y="607">*_limpios · valoracion_contenido</text>
+<text x="1125" y="480" font-weight="bold" font-size="18">3. Transformación</text>
+<text x="1125" y="507">une Oracle + MongoDB (07)</text><text x="1125" y="532">horas_estudio = horas del curso × avance</text><text x="1125" y="557">docente por curso y periodo</text><text x="1125" y="582">rendimiento_etapa (29)</text><text x="1125" y="607">reconciliación 49 = 29 + 20 (08)</text>
+<text x="1567" y="480" font-weight="bold" font-size="18">4. Carga segura (Semana 2)</text>
+<text x="1567" y="507">por lotes, rol de carga</text><text x="1567" y="532">mínimo privilegio</text><text x="1567" y="557">conteo y suma de calificación</text><text x="1567" y="582">errores_carga</text></g>
+<rect x="15" y="700" width="1770" height="330" fill="none" stroke="#000" stroke-width="2"/>
+<text x="35" y="730" font-weight="bold" font-size="19">NUBE (AWS, us-east-2) — Amazon RDS para PostgreSQL 18.3, instancia andessexpress, base educonecta</text>
+<g fill="none" stroke="#000" stroke-width="2"><rect x="35" y="750" width="520" height="255" rx="8"/><rect x="600" y="750" width="600" height="255" rx="8" stroke-width="3"/><rect x="1245" y="750" width="520" height="255" rx="8"/></g>
+<g text-anchor="middle" font-size="15"><text x="295" y="780" font-weight="bold" font-size="18">Seguridad</text>
+<text x="295" y="808">grupo andes-lab-sg: 5432 solo IP del equipo /32</text><text x="295" y="834">conexión TLS 1.3 (sslmode=require)</text><text x="295" y="860">cifrado en reposo de la instancia</text><text x="295" y="886">claves fuera de Git (.gitignore)</text><text x="295" y="912">rol de carga (Semana 2)</text>
+<text x="900" y="780" font-weight="bold" font-size="18">RENDIMIENTO_CURADA (29 filas, PK id_matricula)</text>
+<text x="900" y="810">id_matricula · fecha · estudiante · curso · docente</text><text x="900" y="836">calificacion · horas_estudio</text><text x="900" y="862">programa · nivel · periodo · estado · valoracion_contenido</text>
+<text x="900" y="896" font-style="italic">zonas: *_aterrizaje · *_ingesta · control_ingesta</text><text x="900" y="922" font-style="italic">*_limpios · matriculas_rechazadas · rendimiento_etapa · errores_carga</text>
+<text x="1505" y="780" font-weight="bold" font-size="18">Operación</text>
+<text x="1505" y="808">copias automáticas (1 día) e instantáneas</text><text x="1505" y="834">RPO y RTO (Semana 2)</text><text x="1505" y="860">presupuesto 5 USD con alertas</text><text x="1505" y="886">detener la instancia al terminar</text><text x="1505" y="912">limpieza de recursos al final</text></g>
+<g stroke="#000" stroke-width="2.5" fill="none" marker-end="url(#a)">
+<path d="M315,340 L235,448"/><path d="M900,340 L300,448"/><path d="M1485,340 L380,448" stroke-dasharray="8,6"/>
+<path d="M435,540 L478,540"/><path d="M880,540 L923,540"/><path d="M1325,540 L1368,540"/>
+<path d="M1567,630 L1567,675 L1150,675 L1150,748"/></g>
+<text x="1185" y="669" font-size="14">conexión cifrada (TLS)</text>
+<text x="35" y="1065" font-size="15">Local: Oracle, exportación MongoDB y Redis en el equipo del estudiante. Nube: zonas de ingesta, limpieza, transformación y tabla curada en RDS.</text>
+<text x="35" y="1092" font-size="15">AWS administra el hardware, los parches del motor y las copias automáticas; el equipo administra la regla de red, los usuarios y roles, los datos y el costo.</text>
+<text x="35" y="1119" font-size="15">Línea punteada: fuente opcional, no ingerida en esta semana.</text>
+</svg>

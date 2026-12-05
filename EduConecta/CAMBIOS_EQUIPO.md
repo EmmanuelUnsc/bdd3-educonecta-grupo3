@@ -70,3 +70,24 @@ Redis local rápido: `docker run --rm -d --name redis-educonecta -p 6379:6379 re
 
 - [ ] Estudiar la guía de defensa (se compartió aparte por el grupo).
 - [ ] Ensayar la demo en vivo de Redis (pregunta 4).
+
+---
+
+# Avance Final — Semana 1 (Arquitectura, Ingesta y Tabla Curada)
+
+Todo está en `AvanceFinal/Semana1/` (ver su `README.md`). Resumen de las decisiones:
+
+1. **Docente:** ningún avance guardaba docentes y `RENDIMIENTO_CURADA` los exige. Se agregaron `TABLA_DOCENTES` y `TABLA_ASIGNACION_DOCENTE` (docente por curso y periodo) en Oracle, sin tocar los tipos ni las tablas de los Avances 1 y 2.
+2. **Más datos:** con 4 matrículas la limpieza no tenía qué mostrar. `oracle/01_docentes_y_datos_adicionales.sql` agrega 4 cursos, 12 estudiantes y 42 matrículas (2025-1 a 2026-2), algunas con defectos a propósito.
+3. **MongoDB sin servidor:** se ingieren las exportaciones JSON del Avance 3 (`contenido_cursos.json`, `foros_discusion.json`), aplanadas a CSV con `mongo/json_a_csv.py`.
+4. **Nube:** base `educonecta` en la instancia RDS `andessexpress` (us-east-2) de Dario, grupo de seguridad con la IP del equipo /32, TLS 1.3.
+5. **Ingesta:** matrículas y foros incrementales (marca `fecha_matricula` y `_id`); estudiantes, cursos, docentes, asignaciones y contenido full.
+6. **Limpieza:** 11 reglas (R01 a R11), un solo motivo por fila rechazada. Reconciliación 49 = 29 + 20.
+
+## Pendiente del equipo (Semana 1)
+
+- [x] Reparto de roles confirmado (Julio arquitectura, Dario datos, Josue seguridad, Diego operación).
+- [x] Pregunta de negocio revisada.
+- [x] Capturas de DBeaver y de la consola de AWS (en `AvanceFinal/Semana1/docs/capturas` y en el documento).
+- [x] Subir `AvanceFinal/Semana1` a Git.
+- [x] Práctica de la Semana 1 entregada (`AvanceFinal/Semana1/Entrega`).

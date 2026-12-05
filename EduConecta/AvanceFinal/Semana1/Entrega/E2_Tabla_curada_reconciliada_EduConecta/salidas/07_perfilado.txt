@@ -1,0 +1,50 @@
+=== Script: 05_perfilado.sql ===
+
+ dup_cod_matricula | grupos_dup_negocio
+-------------------+--------------------
+                 0 |                  2
+(1 fila)
+
+ sin_estudiante | sin_curso | sin_fecha | sin_nota | sin_avance | sin_estado
+----------------+-----------+-----------+----------+------------+------------
+              1 |         0 |         1 |       12 |          0 |          0
+(1 fila)
+
+ estado_tal_cual | filas
+-----------------+-------
+ [APROBADO]      |    35
+ [EN_CURSO]      |    10
+ [ aprobado ]    |     1
+ [REPROBADO]     |     1
+ [Aprobado]      |     1
+ [BAJA]          |     1
+(6 filas)
+
+ fecha_invalida | nota_no_numerica
+----------------+------------------
+              1 |                0
+(1 fila)
+
+ nota_fuera_0_100 | avance_fuera_0_100 | beca_fuera_0_100
+------------------+--------------------+------------------
+                1 |                  1 |                0
+(1 fila)
+
+ estudiante_inexistente | curso_inexistente | sin_docente_en_periodo
+------------------------+-------------------+------------------------
+                      1 |                 0 |                      3
+(1 fila)
+
+   estado  | filas | sin_nota
+-----------+-------+----------
+ APROBADO  |    37 |        1
+ BAJA      |     1 |        1
+ EN_CURSO  |    10 |       10
+ REPROBADO |     1 |        0
+(4 filas)
+
+ resena_calif_invalida | resena_sin_contenido | resena_sin_estudiante
+-----------------------+----------------------+-----------------------
+                     0 |                    0 |                     1
+(1 fila)
+

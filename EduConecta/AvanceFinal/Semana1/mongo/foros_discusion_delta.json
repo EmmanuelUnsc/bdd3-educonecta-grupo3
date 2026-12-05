@@ -1,0 +1,14 @@
+[{
+  "_id": "RES-0004",
+  "contenido_id": "CNT-001",
+  "cod_estudiante": "EST-2026-004",
+  "calificacion": 4,
+  "comentario": "Buena clase, el audio se corta a ratos"
+},
+{
+  "_id": "RES-0005",
+  "contenido_id": "CNT-002",
+  "cod_estudiante": "EST-2026-001",
+  "calificacion": 4,
+  "comentario": "Ejemplos utiles para el examen"
+}]

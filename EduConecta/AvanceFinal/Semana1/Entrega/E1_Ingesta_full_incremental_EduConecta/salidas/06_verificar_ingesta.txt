@@ -1,0 +1,24 @@
+=== Script: 04_verificar_ingesta.sql ===
+
+           tabla            | filas | duplicados
+----------------------------+-------+------------
+ matriculas_ingesta         |    49 |          0
+ estudiantes_ingesta        |    15 |          0
+ cursos_ingesta             |     8 |          0
+ docentes_ingesta           |     5 |          0
+ asignacion_docente_ingesta |    31 |          0
+ contenido_cursos_ingesta   |     3 |          0
+ foros_discusion_ingesta    |     5 |          0
+(7 filas)
+
+          tabla          |     ultima_carga    | ultima_secuencia
+-------------------------+---------------------+------------------
+ foros_discusion_ingesta |                     | RES-0005        
+ matriculas_ingesta      | 2026-12-05 00:50:13 |                 
+(2 filas)
+
+ filas_pendientes_en_aterrizaje
+--------------------------------
+                              0
+(1 fila)
+

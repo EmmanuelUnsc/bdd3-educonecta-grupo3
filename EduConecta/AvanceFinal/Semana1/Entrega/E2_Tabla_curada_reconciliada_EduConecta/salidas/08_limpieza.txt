@@ -1,0 +1,60 @@
+=== Script: 06_limpieza.sql ===
+
+DROP VIEW IF -> OK
+
+DROP TABLE IF -> OK
+
+CREATE TABLE ESTUDIANTES_LIMPIOS -> 15 filas
+
+ALTER TABLE ESTUDIANTES_LIMPIOS -> OK
+
+CREATE TABLE CURSOS_LIMPIOS -> 8 filas
+
+ALTER TABLE CURSOS_LIMPIOS -> OK
+
+CREATE TABLE DOCENTES_LIMPIOS -> 5 filas
+
+ALTER TABLE DOCENTES_LIMPIOS -> OK
+
+CREATE TABLE ASIGNACION_DOCENTE_LIMPIA -> 31 filas
+
+ALTER TABLE ASIGNACION_DOCENTE_LIMPIA -> OK
+
+CREATE TABLE VALORACION_CONTENIDO -> 4 filas
+
+ALTER TABLE VALORACION_CONTENIDO -> OK
+
+CREATE VIEW V_MATRICULAS_CLASIFICADAS -> OK
+
+CREATE TABLE MATRICULAS_LIMPIAS -> 29 filas
+
+ALTER TABLE MATRICULAS_LIMPIAS -> OK
+
+CREATE TABLE MATRICULAS_RECHAZADAS -> 20 filas
+
+ALTER TABLE MATRICULAS_RECHAZADAS -> OK
+
+           tabla           | filas
+---------------------------+-------
+ matriculas_limpias        |    29
+ matriculas_rechazadas     |    20
+ estudiantes_limpios       |    15
+ cursos_limpios            |     8
+ docentes_limpios          |     5
+ asignacion_docente_limpia |    31
+ valoracion_contenido      |     4
+(7 filas)
+
+                             motivo                            | filas
+---------------------------------------------------------------+-------
+ R01 estudiante inexistente (referencia colgante en el origen) |     1
+ R03 fecha de matricula vacia o invalida                       |     1
+ R05 avance fuera de rango (0 a 100)                           |     1
+ R06 EN_CURSO: aun sin calificacion final                      |    10
+ R07 BAJA: sin calificacion final                              |     1
+ R08 matricula cerrada sin calificacion                        |     1
+ R09 calificacion fuera de rango (0 a 100)                     |     1
+ R10 curso sin docente asignado en el periodo                  |     2
+ R11 duplicado: mismo estudiante, curso y periodo              |     2
+(9 filas)
+

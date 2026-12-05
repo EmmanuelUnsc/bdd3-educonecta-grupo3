@@ -1,0 +1,58 @@
+=== Script: 01_crear_tablas_ingesta.sql ===
+
+DROP TABLE IF -> OK
+
+CREATE TABLE MATRICULAS_INGESTA -> OK
+
+CREATE TABLE ESTUDIANTES_INGESTA -> OK
+
+CREATE TABLE CURSOS_INGESTA -> OK
+
+CREATE TABLE DOCENTES_INGESTA -> OK
+
+CREATE TABLE ASIGNACION_DOCENTE_INGESTA -> OK
+
+CREATE TABLE CONTENIDO_CURSOS_INGESTA -> OK
+
+CREATE TABLE FOROS_DISCUSION_INGESTA -> OK
+
+CREATE TABLE CONTROL_INGESTA -> OK
+
+INSERT INTO CONTROL_INGESTA -> 2 filas
+
+CREATE TABLE ERRORES_CARGA -> OK
+
+CREATE TABLE MATRICULAS_ATERRIZAJE -> OK
+
+CREATE TABLE ESTUDIANTES_ATERRIZAJE -> OK
+
+CREATE TABLE CURSOS_ATERRIZAJE -> OK
+
+CREATE TABLE DOCENTES_ATERRIZAJE -> OK
+
+CREATE TABLE ASIGNACION_DOCENTE_ATERRIZAJE -> OK
+
+CREATE TABLE CONTENIDO_CURSOS_ATERRIZAJE -> OK
+
+CREATE TABLE FOROS_DISCUSION_ATERRIZAJE -> OK
+
+           tablename          
+-------------------------------
+ asignacion_docente_aterrizaje
+ asignacion_docente_ingesta   
+ contenido_cursos_aterrizaje  
+ contenido_cursos_ingesta     
+ control_ingesta              
+ cursos_aterrizaje            
+ cursos_ingesta               
+ docentes_aterrizaje          
+ docentes_ingesta             
+ errores_carga                
+ estudiantes_aterrizaje       
+ estudiantes_ingesta          
+ foros_discusion_aterrizaje   
+ foros_discusion_ingesta      
+ matriculas_aterrizaje        
+ matriculas_ingesta           
+(16 filas)
+
