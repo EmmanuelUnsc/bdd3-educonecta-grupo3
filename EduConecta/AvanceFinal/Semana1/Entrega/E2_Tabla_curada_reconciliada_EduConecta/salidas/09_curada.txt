@@ -1,0 +1,29 @@
+=== Script: 07_transformacion_curada.sql ===
+
+DROP TABLE IF -> OK
+
+CREATE TABLE RENDIMIENTO_ETAPA -> 29 filas
+
+CREATE TABLE RENDIMIENTO_CURADA -> OK
+
+INSERT INTO RENDIMIENTO_CURADA -> 29 filas
+
+ filas | ids_distintos | filas_con_nulos | suma_calificacion | filas_etapa | suma_calificacion_etapa
+-------+---------------+-----------------+-------------------+-------------+-------------------------
+    29 |            29 |               0 |           2096.00 |          29 |                    2096
+(1 fila)
+
+  id_matricula |        fecha        |            estudiante           |                  curso                  |        docente         | calificacion | horas_estudio |               programa              |  nivel   | periodo |   estado  | valoracion_contenido
+---------------+---------------------+---------------------------------+-----------------------------------------+------------------------+--------------+---------------+-------------------------------------+----------+---------+-----------+----------------------
+ MAT-2025-0101 | 2025-02-03 00:00:00 | Limachi Condori, Jorge          | Fundamentos de Bases de Datos           | Vargas Peña, Ricardo   |        81.00 |          64.0 | Ingenieria de Sistemas Informaticos | PREGRADO | 2025-1  | APROBADO  |                     
+ MAT-2025-0102 | 2025-02-03 00:00:00 | Huaman Castro, Diego            | Fundamentos de Bases de Datos           | Vargas Peña, Ricardo   |        91.00 |          64.0 | Ingenieria de Sistemas Informaticos | PREGRADO | 2025-1  | APROBADO  |                     
+ MAT-2025-0104 | 2025-02-08 00:00:00 | Rojas Villarroel, Camila Andrea | Programacion Orientada a Objetos        | Mamani Flores, Lucía   |        52.00 |          54.0 | Ingenieria de Sistemas Informaticos | PREGRADO | 2025-1  | APROBADO  |                     
+ MAT-2025-0105 | 2025-02-03 00:00:00 | Gimenez Lopez, Sofia            | Programacion Orientada a Objetos        | Mamani Flores, Lucía   |        52.00 |          54.0 | Administracion de Empresas          | PREGRADO | 2025-1  | APROBADO  |                     
+ MAT-2025-0106 | 2025-02-02 00:00:00 | Fernandez Soto, Lucas           | Programacion Orientada a Objetos        | Mamani Flores, Lucía   |        75.00 |          54.0 | Ingenieria de Sistemas Informaticos | PREGRADO | 2025-1  | APROBADO  |                     
+ MAT-2025-0107 | 2025-02-02 00:00:00 | Ferreyra Duarte, Valentina      | Contabilidad General                    | Gutiérrez Paz, Mariana |        81.00 |          44.0 | Administracion de Empresas          | PREGRADO | 2025-1  | APROBADO  |                     
+ MAT-2025-0109 | 2025-02-10 00:00:00 | Gimenez Lopez, Sofia            | Contabilidad General                    | Gutiérrez Paz, Mariana |        45.00 |          26.4 | Administracion de Empresas          | PREGRADO | 2025-1  | REPROBADO |                     
+ MAT-2025-0110 | 2025-02-10 00:00:00 | Acosta Ruiz, Martin             | Modelado de Datos para Ciencia de Datos | Salazar Ríos, Andrés   |        79.00 |          82.0 | Maestria en Ciencia de Datos        | POSGRADO | 2025-1  | APROBADO  |                     
+ MAT-2025-0111 | 2025-02-06 00:00:00 | Quiroga Arce, Paola             | Modelado de Datos para Ciencia de Datos | Salazar Ríos, Andrés   |        58.00 |          82.0 | Maestria en Ciencia de Datos        | POSGRADO | 2025-1  | APROBADO  |                     
+ MAT-2025-0113 | 2025-08-03 00:00:00 | Huaman Castro, Diego            | Bases de Datos Objeto-Relacionales      | Vargas Peña, Ricardo   |        61.00 |          80.0 | Ingenieria de Sistemas Informaticos | PREGRADO | 2025-2  | APROBADO  |                     
+(10 filas)
+

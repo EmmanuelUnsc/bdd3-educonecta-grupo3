@@ -1,0 +1,7 @@
+# Datos exportados (se regeneran con las consultas de exportación)
+datos/*.csv
+# Conexiones y secretos de DBeaver, llaves y variables
+credentials-config.json
+.dbeaver/
+*.pem
+.env

@@ -1,0 +1,84 @@
+=== Repetición de la incremental SIN cambios en el origen ===
+Oracle, consulta B con :marca = 2026-12-05 00:50:13 -> 0 filas
+MongoDB, filtro { _id: { $gt: "RES-0005" } } -> 0 documentos
+No hay nada que exportar ni importar.
+
+=== Comprobación extra: se vuelven a importar los MISMOS archivos de la incremental y se aplica el script ===
+
+Importado matriculas_delta.csv -> matriculas_aterrizaje: 3 filas
+
+Importado foros_discusion_delta.csv -> foros_discusion_aterrizaje: 2 filas
+
+=== Script: 02_aplicar_aterrizaje.sql ===
+
+       fuente       | filas_importadas
+--------------------+------------------
+ matriculas         |                3
+ estudiantes        |                0
+ cursos             |                0
+ docentes           |                0
+ asignacion_docente |                0
+ contenido_cursos   |                0
+ foros_discusion    |                2
+(7 filas)
+
+   fuente   | nuevas | actualizadas
+------------+--------+--------------
+ matriculas |      0 |            0
+(1 fila)
+
+    fuente   | nuevas | actualizadas
+-------------+--------+--------------
+ estudiantes |      0 |            0
+(1 fila)
+
+ fuente | nuevas | actualizadas
+--------+--------+--------------
+ cursos |      0 |            0
+(1 fila)
+
+  fuente  | nuevas | actualizadas
+----------+--------+--------------
+ docentes |      0 |            0
+(1 fila)
+
+       fuente       | nuevas | actualizadas
+--------------------+--------+--------------
+ asignacion_docente |      0 |            0
+(1 fila)
+
+      fuente      | nuevas | actualizadas
+------------------+--------+--------------
+ contenido_cursos |      0 |            0
+(1 fila)
+
+      fuente     | nuevas | actualizadas
+-----------------+--------+--------------
+ foros_discusion |      0 |            0
+(1 fila)
+
+TRUNCATE MATRICULAS_ATERRIZAJE, ESTUDIANTES_ATERRIZAJE, -> OK
+
+           tabla            | filas
+----------------------------+-------
+ matriculas_ingesta         |    49
+ estudiantes_ingesta        |    15
+ cursos_ingesta             |     8
+ docentes_ingesta           |     5
+ asignacion_docente_ingesta |    31
+ contenido_cursos_ingesta   |     3
+ foros_discusion_ingesta    |     5
+(7 filas)
+
+=== Script: 03_registrar_marca.sql ===
+
+UPDATE CONTROL_INGESTA SET -> 1 filas
+
+UPDATE CONTROL_INGESTA SET -> 1 filas
+
+          tabla          |     ultima_carga    | ultima_secuencia
+-------------------------+---------------------+------------------
+ foros_discusion_ingesta |                     | RES-0005        
+ matriculas_ingesta      | 2026-12-05 00:50:13 |                 
+(2 filas)
+

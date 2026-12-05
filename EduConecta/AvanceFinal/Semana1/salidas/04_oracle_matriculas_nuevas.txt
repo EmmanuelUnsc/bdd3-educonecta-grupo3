@@ -1,0 +1,15 @@
+=== Oracle (EDUCONECTA): 03_matriculas_nuevas.sql ===
+Nueva matricula: MAT-2026-0009
+Nueva matricula: MAT-2026-0010
+Nueva matricula: MAT-2026-0011
+
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+
+
+MATRICULAS_EN_ORIGEN
+--------------------
+		  49
+

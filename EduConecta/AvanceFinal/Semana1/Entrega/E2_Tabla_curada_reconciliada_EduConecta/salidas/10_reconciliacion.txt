@@ -1,0 +1,43 @@
+=== Script: 08_reconciliacion.sql ===
+
+ filas_origen | filas_curadas | filas_rechazadas | diferencia | reconciliacion
+--------------+---------------+------------------+------------+----------------
+           49 |            29 |               20 |          0 | CUMPLE        
+(1 fila)
+
+ en_ambas | perdidas | rechazos_con_mas_de_un_motivo | rechazos_sin_motivo
+----------+----------+-------------------------------+---------------------
+        0 |        0 |                             0 |                   0
+(1 fila)
+
+                             motivo                            | filas |                                                                      matriculas                                                                     
+---------------------------------------------------------------+-------+------------------------------------------------------------------------------------------------------------------------------------------------------
+ R01 estudiante inexistente (referencia colgante en el origen) |     1 | MAT-2025-0199                                                                                                                                       
+ R03 fecha de matricula vacia o invalida                       |     1 | MAT-2025-0112                                                                                                                                       
+ R05 avance fuera de rango (0 a 100)                           |     1 | MAT-2025-0118                                                                                                                                       
+ R06 EN_CURSO: aun sin calificacion final                      |    10 | MAT-2026-0001, MAT-2026-0002, MAT-2026-0005, MAT-2026-0009, MAT-2026-0010, MAT-2026-0011, MAT-2026-0136, MAT-2026-0137, MAT-2026-0138, MAT-2026-0139
+ R07 BAJA: sin calificacion final                              |     1 | MAT-2025-0140                                                                                                                                       
+ R08 matricula cerrada sin calificacion                        |     1 | MAT-2025-0108                                                                                                                                       
+ R09 calificacion fuera de rango (0 a 100)                     |     1 | MAT-2025-0103                                                                                                                                       
+ R10 curso sin docente asignado en el periodo                  |     2 | MAT-2025-0119, MAT-2025-0120                                                                                                                        
+ R11 duplicado: mismo estudiante, curso y periodo              |     2 | MAT-2025-0141, MAT-2026-0127                                                                                                                        
+(9 filas)
+
+               programa              |                  curso                  |        docente         | matriculas | calificacion_promedio | pct_reprobados | horas_estudio_promedio | valoracion_promedio
+-------------------------------------+-----------------------------------------+------------------------+------------+-----------------------+----------------+------------------------+---------------------
+ Administracion de Empresas          | Programacion Orientada a Objetos        | Mamani Flores, Lucía   |          1 |                  52.0 |            0.0 |                   54.0 |                    
+ Ingenieria de Sistemas Informaticos | Bases de Datos Objeto-Relacionales      | Vargas Peña, Ricardo   |          1 |                  61.0 |            0.0 |                   80.0 |                    
+ Maestria en Ciencia de Datos        | Visualizacion de Datos                  | Salazar Ríos, Andrés   |          2 |                  62.0 |            0.0 |                   40.0 |                    
+ Maestria en Ciencia de Datos        | Aprendizaje Automatico                  | Salazar Ríos, Andrés   |          2 |                  62.0 |            0.0 |                   68.0 |                    
+ Ingenieria de Sistemas Informaticos | Programacion Orientada a Objetos        | Mamani Flores, Lucía   |          2 |                  63.5 |            0.0 |                   54.0 |                    
+ Ingenieria de Sistemas Informaticos | Contabilidad General                    | Gutiérrez Paz, Mariana |          1 |                  67.0 |            0.0 |                   44.0 |                    
+ Maestria en Ciencia de Datos        | Modelado de Datos para Ciencia de Datos | Salazar Ríos, Andrés   |          2 |                  68.5 |            0.0 |                   82.0 |                    
+ Maestria en Ciencia de Datos        | Aprendizaje Automatico                  | Ortiz Medina, Fernando |          2 |                  68.5 |            0.0 |                   68.0 |                    
+ Administracion de Empresas          | Contabilidad General                    | Gutiérrez Paz, Mariana |          4 |                  69.3 |           25.0 |                   39.6 |                    
+ Administracion de Empresas          | Bases de Datos Objeto-Relacionales      | Vargas Peña, Ricardo   |          1 |                  75.0 |            0.0 |                   80.0 |                    
+ Ingenieria de Sistemas Informaticos | Estructuras de Datos                    | Mamani Flores, Lucía   |          3 |                  81.0 |            0.0 |                   70.0 |                    
+ Administracion de Empresas          | Estructuras de Datos                    | Mamani Flores, Lucía   |          3 |                  82.3 |            0.0 |                   70.0 |                    
+ Administracion de Empresas          | Fundamentos de Bases de Datos           | Vargas Peña, Ricardo   |          3 |                  84.3 |            0.0 |                   64.0 |                 5.0
+ Ingenieria de Sistemas Informaticos | Fundamentos de Bases de Datos           | Vargas Peña, Ricardo   |          2 |                  86.0 |            0.0 |                   64.0 |                    
+(14 filas)
+

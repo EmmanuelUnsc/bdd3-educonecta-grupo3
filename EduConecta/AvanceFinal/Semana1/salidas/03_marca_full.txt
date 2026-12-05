@@ -1,0 +1,12 @@
+=== Script: 03_registrar_marca.sql ===
+
+UPDATE CONTROL_INGESTA SET -> 1 filas
+
+UPDATE CONTROL_INGESTA SET -> 1 filas
+
+          tabla          |     ultima_carga    | ultima_secuencia
+-------------------------+---------------------+------------------
+ foros_discusion_ingesta |                     | RES-0003        
+ matriculas_ingesta      | 2026-08-10 00:00:00 |                 
+(2 filas)
+

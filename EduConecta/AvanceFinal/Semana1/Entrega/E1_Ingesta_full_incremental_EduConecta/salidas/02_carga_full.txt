@@ -1,0 +1,75 @@
+Importado matriculas_origen.csv -> matriculas_aterrizaje: 46 filas
+
+Importado estudiantes_origen.csv -> estudiantes_aterrizaje: 15 filas
+
+Importado cursos_origen.csv -> cursos_aterrizaje: 8 filas
+
+Importado docentes_origen.csv -> docentes_aterrizaje: 5 filas
+
+Importado asignacion_docente_origen.csv -> asignacion_docente_aterrizaje: 31 filas
+
+Importado contenido_cursos_origen.csv -> contenido_cursos_aterrizaje: 3 filas
+
+Importado foros_discusion_origen.csv -> foros_discusion_aterrizaje: 3 filas
+
+=== Script: 02_aplicar_aterrizaje.sql ===
+
+       fuente       | filas_importadas
+--------------------+------------------
+ matriculas         |               46
+ estudiantes        |               15
+ cursos             |                8
+ docentes           |                5
+ asignacion_docente |               31
+ contenido_cursos   |                3
+ foros_discusion    |                3
+(7 filas)
+
+   fuente   | nuevas | actualizadas
+------------+--------+--------------
+ matriculas |     46 |            0
+(1 fila)
+
+    fuente   | nuevas | actualizadas
+-------------+--------+--------------
+ estudiantes |     15 |            0
+(1 fila)
+
+ fuente | nuevas | actualizadas
+--------+--------+--------------
+ cursos |      8 |            0
+(1 fila)
+
+  fuente  | nuevas | actualizadas
+----------+--------+--------------
+ docentes |      5 |            0
+(1 fila)
+
+       fuente       | nuevas | actualizadas
+--------------------+--------+--------------
+ asignacion_docente |     31 |            0
+(1 fila)
+
+      fuente      | nuevas | actualizadas
+------------------+--------+--------------
+ contenido_cursos |      3 |            0
+(1 fila)
+
+      fuente     | nuevas | actualizadas
+-----------------+--------+--------------
+ foros_discusion |      3 |            0
+(1 fila)
+
+TRUNCATE MATRICULAS_ATERRIZAJE, ESTUDIANTES_ATERRIZAJE, -> OK
+
+           tabla            | filas
+----------------------------+-------
+ matriculas_ingesta         |    46
+ estudiantes_ingesta        |    15
+ cursos_ingesta             |     8
+ docentes_ingesta           |     5
+ asignacion_docente_ingesta |    31
+ contenido_cursos_ingesta   |     3
+ foros_discusion_ingesta    |     3
+(7 filas)
+

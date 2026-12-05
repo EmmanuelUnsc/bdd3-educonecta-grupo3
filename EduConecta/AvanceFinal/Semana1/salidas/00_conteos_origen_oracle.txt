@@ -1,0 +1,7 @@
+=== Oracle (EDUCONECTA): conteos del origen tras la incremental (consulta final de 02_exportar_fuentes.sql) ===
+
+MATRICULAS ESTUDIANTES	   CURSOS   DOCENTES ASIGNACIONES ULTIMA_FECHA
+---------- ----------- ---------- ---------- ------------ -------------------
+	49	    15		8	   5	       31 2026-12-05 00:50:13
+
+
